@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  @font-face {
+    font-family: "Asap";
+    src: url("./assets/fonts/asap/Asap.ttf");
+  }
+  @font-face {
+    font-family: "Asap";
+    font-style: italic;
+    src: url("./assets/fonts/asap/Asap-Italic.ttf");
+  }
+}
+
+@layer components {
+  .html {
+    img {
+      @apply mb-1;
+    }
+    h2 {
+      @apply text-2xl font-bold;
+    }
+    ul {
+      @apply list-inside list-disc ml-2;
+    }
+    ol {
+      @apply list-inside list-decimal ml-2;
+    }
+    pre {
+      @apply max-w-full overflow-auto px-2;
+    }
+    mark {
+      @apply bg-slate-300 text-slate-700 font-bold px-1 py-1;
+    }
+    blockquote {
+      @apply pl-2 border-l py-1;
+      &:not(blockquote blockquote) {
+        @apply opacity-50;
+      }
+    }
+  }
+}
+
+@theme {
+  --font-sans: Asap;
+}
