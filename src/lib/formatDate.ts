@@ -1,5 +1,5 @@
-const formatter = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "long",
+const formatter = new Intl.DateTimeFormat("en-UK", {
+  dateStyle: "short",
   timeStyle: "medium",
 });
 
