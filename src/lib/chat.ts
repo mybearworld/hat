@@ -9,6 +9,9 @@ marked.use({
   breaks: true,
   renderer: {
     br: (_token) => "<p>",
+    paragraph(token) {
+      return this.parser.parseInline(token.tokens) + "<p>";
+    },
   },
 });
 
