@@ -21,19 +21,19 @@
       @apply text-2xl font-bold;
     }
     ul {
-      @apply list-inside list-disc ml-2;
+      @apply ml-2 list-inside list-disc;
     }
     ol {
-      @apply list-inside list-decimal ml-2;
+      @apply ml-2 list-inside list-decimal;
     }
     pre {
       @apply max-w-full overflow-auto px-2;
     }
     mark {
-      @apply bg-slate-300 text-slate-700 font-bold px-1 py-1;
+      @apply bg-slate-300 px-1 py-0.5 font-bold text-slate-700;
     }
     blockquote {
-      @apply pl-2 border-l py-1;
+      @apply border-l py-1 pl-2;
       &:not(blockquote blockquote) {
         @apply opacity-50;
       }
