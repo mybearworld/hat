@@ -24,7 +24,7 @@ effect(() => {
     setTimeout(() => {
       if (!element.value) return;
       delete element.value.dataset.highlighted;
-    }, 400);
+    }, 500);
   }
 });
 
@@ -51,7 +51,7 @@ const setReply = () => {
       />
     </a>
     <div
-      class="flex grow flex-col overflow-auto rounded-xl bg-slate-800 px-2 py-1 text-slate-300 transition-colors duration-200 data-highlighted:bg-slate-700"
+      class="flex grow flex-col overflow-auto rounded-xl bg-slate-800 px-2 py-1 text-slate-300 transition-colors duration-400 data-highlighted:bg-slate-700"
       ref="element"
     >
       <div class="flex items-center justify-between">
