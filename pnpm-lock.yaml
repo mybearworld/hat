@@ -11,6 +11,15 @@ importers:
       dompurify:
         specifier: ^3.3.0
         version: 3.3.0
+      linkify-html:
+        specifier: ^4.3.2
+        version: 4.3.2(linkifyjs@4.3.2)
+      linkify-plugin-mention:
+        specifier: ^4.3.2
+        version: 4.3.2(linkifyjs@4.3.2)
+      linkifyjs:
+        specifier: ^4.3.2
+        version: 4.3.2
       marked:
         specifier: ^17.0.1
         version: 17.0.1
@@ -686,6 +695,19 @@ packages:
   lightningcss@1.30.2:
     resolution: {integrity: sha512-utfs7Pr5uJyyvDETitgsaqSyjCb2qNRAtuqUeWIAKztsOYdcACf2KtARYXg2pSvhkt+9NfoaNY7fxjl6nuMjIQ==}
     engines: {node: '>= 12.0.0'}
+
+  linkify-html@4.3.2:
+    resolution: {integrity: sha512-RozNgrfSFrNQlprJSZIN7lF+ZVPj5Pz8POQcu1PYGAUhL9tKtvtWcOXOmlXjuGGEWHtC6gt6Q2U4+VUq9ELmng==}
+    peerDependencies:
+      linkifyjs: ^4.0.0
+
+  linkify-plugin-mention@4.3.2:
+    resolution: {integrity: sha512-pPkhuF1iR3on649dg65trgfKVrl0Jjhksyd2eGttpIBJFlGu7s6ZV5mA8fDBuketdkX7P9om3mKtjfMeDAbjsA==}
+    peerDependencies:
+      linkifyjs: ^4.0.0
+
+  linkifyjs@4.3.2:
+    resolution: {integrity: sha512-NT1CJtq3hHIreOianA8aSXn6Cw0JzYOuDQbOrSPe7gqFnCpKP++MQe3ODgO3oh2GJFORkAAdqredOa60z63GbA==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -1419,6 +1441,16 @@ snapshots:
       lightningcss-linux-x64-musl: 1.30.2
       lightningcss-win32-arm64-msvc: 1.30.2
       lightningcss-win32-x64-msvc: 1.30.2
+
+  linkify-html@4.3.2(linkifyjs@4.3.2):
+    dependencies:
+      linkifyjs: 4.3.2
+
+  linkify-plugin-mention@4.3.2(linkifyjs@4.3.2):
+    dependencies:
+      linkifyjs: 4.3.2
+
+  linkifyjs@4.3.2: {}
 
   magic-string@0.30.21:
     dependencies:

@@ -38,6 +38,9 @@
         @apply opacity-50;
       }
     }
+    a {
+      @apply text-sky-400 underline;
+    }
   }
 }
 

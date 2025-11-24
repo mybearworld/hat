@@ -10,6 +10,9 @@
   },
   "dependencies": {
     "dompurify": "^3.3.0",
+    "linkify-html": "^4.3.2",
+    "linkify-plugin-mention": "^4.3.2",
+    "linkifyjs": "^4.3.2",
     "marked": "^17.0.1",
     "pinia": "^3.0.4",
     "socket.io-client": "^4.8.1",
