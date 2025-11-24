@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, defineProps, computed, watch } from "vue";
 import { useChatStore, type Message } from "../lib/chat";
-import HTML from "./HTML.vue";
+import Reply from "./Reply.vue";
 import DOMPurify from "dompurify";
 import { getReply } from "../lib/getReply";
 import { id } from "../lib/id";
@@ -60,9 +60,16 @@ const keydown = (e: KeyboardEvent) => {
 
 <template>
   <div class="flex flex-col gap-2">
-    <div v-if="replyText" class="flex items-center gap-2">
+    <div v-if="props.reply" class="flex items-center gap-2">
       <div class="grow">
-        <HTML :html="replyText" />
+        <Reply
+          :reply="{
+            id: id(props.reply),
+            content: '',
+            fallbackUsername: props.reply.from.name,
+            fallbackContent: props.reply.content,
+          }"
+        />
       </div>
       <button
         class="cursor-pointer rounded-xl bg-slate-800 px-2 py-1 whitespace-nowrap text-slate-300 disabled:opacity-50"
