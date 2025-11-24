@@ -13,6 +13,14 @@ marked.use({
       return this.parser.parseInline(token.tokens) + "<p>";
     },
   },
+  hooks: {
+    postprocess(html) {
+      if (html.endsWith("<p>")) {
+        html = html.slice(0, -3);
+      }
+      return html;
+    },
+  },
 });
 
 const TOKEN_STORAGE = "hat:wasteofToken";
