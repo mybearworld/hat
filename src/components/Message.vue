@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { defineProps, ref } from "vue";
+import { computed, defineProps, ref } from "vue";
+import ReplyComponent from "./Reply.vue";
 import type { Message } from "../lib/chat";
 import { formatDate } from "../lib/formatDate";
 import HTML from "./HTML.vue";
+import { id } from "../lib/id";
+import { getReply } from "../lib/getReply";
 
 const props = defineProps<{
   message: Message;
@@ -12,14 +15,15 @@ const emit = defineEmits<{
 }>();
 
 const raw = ref(false);
+const reply = computed(() => getReply(props.message.content));
 
-const reply = () => {
+const setReply = () => {
   emit("reply", props.message);
 };
 </script>
 
 <template>
-  <div class="flex gap-2">
+  <div class="flex gap-2" :id="'post-' + id(props.message)">
     <a
       :href="`https://wasteof.money/users/${props.message.from.name}`"
       target="_blank"
@@ -55,15 +59,19 @@ const reply = () => {
           >
             {{ raw ? "Rendered" : "Raw" }}
           </button>
-          <button class="cursor-pointer text-sky-400 underline" @click="reply">
+          <button
+            class="cursor-pointer text-sky-400 underline"
+            @click="setReply"
+          >
             Reply
           </button>
         </div>
       </div>
       <div>
         <div class="overflow-y-auto">
+          <ReplyComponent :reply="reply" v-if="reply" />
           <pre v-if="raw">{{ props.message.content }}</pre>
-          <HTML :html="props.message.content" v-else />
+          <HTML :html="reply ? reply.content : props.message.content" v-else />
         </div>
       </div>
     </div>

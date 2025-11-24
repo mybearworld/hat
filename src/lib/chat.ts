@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 import { io, Socket } from "socket.io-client";
 import { ref, computed } from "vue";
 import { marked } from "marked";
+import { id } from "./id";
 
 marked.use({
   gfm: true,
@@ -53,6 +54,7 @@ export type Message = z.infer<typeof MESSAGE_SCHEMA>;
 export const useChatStore = defineStore("chat", () => {
   const socket = ref<Socket>();
   const messages = ref<Message[][]>([]);
+  const messagesByID = ref<Record<string, Message>>({});
 
   const initSocket = (token: string) => {
     socket.value = io("https://api.wasteof.money", {
@@ -68,6 +70,7 @@ export const useChatStore = defineStore("chat", () => {
       } else {
         messages.value.unshift([message]);
       }
+      messagesByID.value[id(message)] = message;
     });
   };
 
@@ -79,6 +82,7 @@ export const useChatStore = defineStore("chat", () => {
   return {
     loggedIn: computed(() => socket.value !== undefined),
     messages,
+    messagesByID,
     logIn: async (
       username: string,
       password: string,
@@ -104,9 +108,9 @@ export const useChatStore = defineStore("chat", () => {
       socket.value = undefined;
       localStorage.removeItem(TOKEN_STORAGE);
     },
-    send: async (postContent: string) => {
+    send: async (postContent: string, rawPrefix?: string) => {
       if (!socket.value) throw new Error("Not logged in");
-      socket.value.emit("message", marked(postContent));
+      socket.value.emit("message", (rawPrefix ?? "") + marked(postContent));
     },
   };
 });

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref, defineProps, computed, watch } from "vue";
 import { useChatStore, type Message } from "../lib/chat";
+import HTML from "./HTML.vue";
+import DOMPurify from "dompurify";
+import { getReply } from "../lib/getReply";
+import { id } from "../lib/id";
 
 const props = defineProps<{
   reply: Message | undefined;
@@ -18,13 +22,13 @@ watch(
 );
 
 const messageContent = ref("");
-// const text = (html: string) => DOMPurify.sanitize(html, { ALLOWED_TAGS: [] });
-// const limit = (text: string, length: number) =>
-//   text.length >= length ? text.slice(0, length) + "…" : text;
+const text = (html: string) => DOMPurify.sanitize(html, { ALLOWED_TAGS: [] });
+const limit = (text: string, length: number) =>
+  text.length > length ? text.slice(0, length) + "…" : text;
+const nonReplyPost = (html: string) => getReply(html)?.content ?? html;
 const replyText = computed(() =>
   props.reply ?
-    `<blockquote><p><b>@${props.reply.from.name}</b></p>${props.reply.content}</blockquote>`
-    // ? `<i>@${props.reply.from.name} "${limit(text(props.reply.content), 40)}"</i>\n`
+    `<blockquote><p>💬 @${props.reply.from.name} <i>${limit(text(nonReplyPost(props.reply.content)), 40)}</i></p><script>${id(props.reply)}<\/script></blockquote>`
   : undefined,
 );
 
@@ -33,11 +37,7 @@ const sendEvent = (e: SubmitEvent) => {
   send();
 };
 const send = () => {
-  chatStore.send(
-    replyText.value ?
-      replyText.value + messageContent.value
-    : messageContent.value,
-  );
+  chatStore.send(messageContent.value, replyText.value);
   emit("stopReplying");
   messageContent.value = "";
   resize();
@@ -61,7 +61,9 @@ const keydown = (e: KeyboardEvent) => {
 <template>
   <div class="flex flex-col gap-2">
     <div v-if="replyText" class="flex items-center gap-2">
-      <div v-html="replyText" class="html grow"></div>
+      <div class="grow">
+        <HTML :html="replyText" />
+      </div>
       <button
         class="cursor-pointer rounded-xl bg-slate-800 px-2 py-1 whitespace-nowrap text-slate-300 disabled:opacity-50"
         @click="() => emit('stopReplying')"
