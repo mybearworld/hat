@@ -87,21 +87,32 @@ export const useChatStore = defineStore("chat", () => {
       username: string,
       password: string,
     ): Promise<{ error: true; message: string } | { error: false }> => {
-      const response = AUTH_SCHEMA.parse(
-        await (
-          await fetch("https://api.wasteof.money/session", {
-            method: "POST",
-            body: JSON.stringify({ username, password }),
-            headers: { "Content-Type": "application/json" },
-          })
-        ).json(),
-      );
+      let response;
+      try {
+        response = AUTH_SCHEMA.parse(
+          await (
+            await fetch("https://api.wasteof.money/session", {
+              method: "POST",
+              body: JSON.stringify({ username, password }),
+              headers: { "Content-Type": "application/json" },
+            })
+          ).json(),
+        );
+      } catch (e) {
+        return {
+          error: true,
+          message: e instanceof Error ? e.message : String(e),
+        };
+      }
       if ("error" in response) {
         return { error: true, message: response.error };
       }
       localStorage.setItem(TOKEN_STORAGE, response.token);
       initSocket(response.token);
       return { error: false };
+    },
+    logInWithToken: (token: string) => {
+      initSocket(token);
     },
     logOut: () => {
       socket.value?.disconnect();
