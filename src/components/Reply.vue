@@ -25,7 +25,10 @@ const click = () => {
 </script>
 
 <template>
-  <button class="line-clamp-1 cursor-pointer italic opacity-40" @click="click">
+  <button
+    class="line-clamp-1 cursor-pointer text-left italic opacity-40"
+    @click="click"
+  >
     → @{{ username }} {{ content }}
   </button>
 </template>
