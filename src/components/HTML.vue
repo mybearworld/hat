@@ -9,28 +9,36 @@ const props = defineProps<{
 }>();
 
 const sanitized = computed(() => {
-  const html = DOMPurify.sanitize(props.html, {
-    ALLOWED_TAGS: [
-      "h2",
-      "b",
-      "strong",
-      "i",
-      "em",
-      "u",
-      "s",
-      "mark",
-      "blockquote",
-      "ul",
-      "ol",
-      "li",
-      "pre",
-      "code",
-      "img",
-      "p",
-    ],
-    ALLOWED_ATTR: ["alt", "src"],
+  const doc = new DOMParser().parseFromString(
+    DOMPurify.sanitize(props.html, {
+      ALLOWED_TAGS: [
+        "h2",
+        "b",
+        "strong",
+        "i",
+        "em",
+        "u",
+        "s",
+        "mark",
+        "blockquote",
+        "ul",
+        "ol",
+        "li",
+        "pre",
+        "code",
+        "img",
+        "p",
+      ],
+      ALLOWED_ATTR: ["alt", "src"],
+    }),
+    "text/html",
+  );
+  doc.querySelectorAll("img").forEach((img) => {
+    if (!img.src.match(/^https?:\/\/i\.ibb\.co\//)) {
+      img.remove();
+    }
   });
-  return linkifyHTML(html, {
+  return linkifyHTML(doc.body.innerHTML, {
     formatHref: {
       mention: (u) => `https://wasteof.money/users${u}`,
     },
