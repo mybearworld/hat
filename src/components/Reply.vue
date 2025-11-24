@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useChatStore } from "../lib/chat";
 import { useUIStore } from "../lib/ui";
+import DOMPurify from "dompurify";
 import type { Reply } from "../lib/getReply";
 
 const props = defineProps<{
@@ -15,8 +16,11 @@ const post = computed(() => chatStore.messagesByID[props.reply.id]);
 const username = computed(
   () => post.value?.from.name ?? props.reply.fallbackUsername,
 );
-const content = computed(
+const rawContent = computed(
   () => post.value?.content ?? props.reply.fallbackContent,
+);
+const content = computed(() =>
+  DOMPurify.sanitize(rawContent.value, { ALLOWED_TAGS: [] }),
 );
 
 const click = () => {
@@ -29,6 +33,6 @@ const click = () => {
     class="line-clamp-1 cursor-pointer text-left italic opacity-40"
     @click="click"
   >
-    → @{{ username }} {{ content }}
+    → @{{ username }} <span v-html="content" />
   </button>
 </template>
