@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useChatStore } from "../lib/chat";
+import { useUIStore } from "../lib/ui";
 import type { Reply } from "../lib/getReply";
 
 const props = defineProps<{
@@ -8,6 +9,7 @@ const props = defineProps<{
 }>();
 
 const chatStore = useChatStore();
+const uiStore = useUIStore();
 
 const post = computed(() => chatStore.messagesByID[props.reply.id]);
 const username = computed(
@@ -16,10 +18,14 @@ const username = computed(
 const content = computed(
   () => post.value?.content ?? props.reply.fallbackContent,
 );
+
+const click = () => {
+  uiStore.highlighted = props.reply.id;
+};
 </script>
 
 <template>
-  <button class="line-clamp-1 cursor-pointer italic opacity-40">
+  <button class="line-clamp-1 cursor-pointer italic opacity-40" @click="click">
     → @{{ username }} {{ content }}
   </button>
 </template>

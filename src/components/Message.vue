@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, defineProps, ref } from "vue";
+import { computed, defineProps, effect, ref } from "vue";
 import ReplyComponent from "./Reply.vue";
 import type { Message } from "../lib/chat";
 import { formatDate } from "../lib/formatDate";
 import HTML from "./HTML.vue";
 import { id } from "../lib/id";
 import { getReply } from "../lib/getReply";
+import { useUIStore } from "../lib/ui";
 
 const props = defineProps<{
   message: Message;
@@ -14,6 +15,20 @@ const emit = defineEmits<{
   (e: "reply", message: Message): void;
 }>();
 
+const uiStore = useUIStore();
+
+effect(() => {
+  if (uiStore.highlighted === id(props.message) && element.value) {
+    element.value.dataset.highlighted = "";
+    uiStore.highlighted = undefined;
+    setTimeout(() => {
+      if (!element.value) return;
+      delete element.value.dataset.highlighted;
+    }, 400);
+  }
+});
+
+const element = ref<HTMLDivElement>();
 const raw = ref(false);
 const reply = computed(() => getReply(props.message.content));
 
@@ -36,7 +51,8 @@ const setReply = () => {
       />
     </a>
     <div
-      class="flex grow flex-col overflow-auto rounded-xl bg-slate-800 px-2 py-1 text-slate-300"
+      class="flex grow flex-col overflow-auto rounded-xl bg-slate-800 px-2 py-1 text-slate-300 transition-colors duration-200 data-highlighted:bg-slate-700"
+      ref="element"
     >
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
