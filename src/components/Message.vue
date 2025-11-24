@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineProps } from "vue";
+import { defineProps, ref } from "vue";
 import type { Message } from "../lib/chat";
 import { formatDate } from "../lib/formatDate";
 import HTML from "./HTML.vue";
@@ -10,6 +10,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: "reply", message: Message): void;
 }>();
+
+const raw = ref(false);
 
 const reply = () => {
   emit("reply", props.message);
@@ -46,7 +48,13 @@ const reply = () => {
             {{ formatDate(props.message.time) }}
           </div>
         </div>
-        <div>
+        <div class="flex gap-2">
+          <button
+            class="cursor-pointer text-sky-400 underline"
+            @click="() => (raw = !raw)"
+          >
+            {{ raw ? "Rendered" : "Raw" }}
+          </button>
           <button class="cursor-pointer text-sky-400 underline" @click="reply">
             Reply
           </button>
@@ -54,7 +62,8 @@ const reply = () => {
       </div>
       <div>
         <div class="overflow-y-auto">
-          <HTML :html="props.message.content" />
+          <pre v-if="raw">{{ props.message.content }}</pre>
+          <HTML :html="props.message.content" v-else />
         </div>
       </div>
     </div>
