@@ -28,7 +28,7 @@ const limit = (text: string, length: number) =>
 const nonReplyPost = (html: string) => getReply(html)?.content ?? html;
 const replyText = computed(() =>
   props.reply ?
-    `<blockquote><p>💬 @${props.reply.from.name} <i>${limit(text(nonReplyPost(props.reply.content)), 40)}</i></p><script>${id(props.reply)}<\/script></blockquote>`
+    `<blockquote><p>↳ @${props.reply.from.name} <i>${limit(text(nonReplyPost(props.reply.content)), 40)}</i></p><script>${id(props.reply)}<\/script></blockquote>`
   : undefined,
 );
 

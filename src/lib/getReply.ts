@@ -1,6 +1,6 @@
 export const getReply = (html: string): Reply | null => {
   const match = html.match(
-    /^<blockquote>\s*<p>💬 @([^ ]+) <i>(.*)<\/i><\/p>\s*<script>(@[^@]*@\d*)<\/script>\s*<\/blockquote>([\s\S]*)$/,
+    /^<blockquote>\s*<p>(?:💬 |↳ )@([^ ]+) <i>(.*)<\/i><\/p>\s*<script>(@[^@]*@\d*)<\/script>\s*<\/blockquote>([\s\S]*)$/,
   );
   if (match) {
     return {
