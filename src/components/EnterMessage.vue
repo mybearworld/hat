@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, defineProps, computed, watch } from "vue";
+import { ref, computed, watch } from "vue";
 import { useChatStore, type Message } from "../lib/chat";
 import Reply from "./Reply.vue";
 import DOMPurify from "dompurify";

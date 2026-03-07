@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineProps } from "vue";
+import { computed } from "vue";
 import DOMPurify from "dompurify";
 import linkifyHTML from "linkify-html";
 import "linkify-plugin-mention";

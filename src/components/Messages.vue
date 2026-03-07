@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { defineProps } from "vue";
 import MessageComponent from "./Message.vue";
 import type { Message } from "../lib/chat";
 

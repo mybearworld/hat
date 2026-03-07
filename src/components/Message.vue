@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineProps, effect, ref } from "vue";
+import { computed, effect, ref } from "vue";
 import ReplyComponent from "./Reply.vue";
 import type { Message } from "../lib/chat";
 import { formatDate } from "../lib/formatDate";
