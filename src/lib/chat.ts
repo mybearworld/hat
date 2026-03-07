@@ -113,6 +113,7 @@ export const useChatStore = defineStore("chat", () => {
     },
     logInWithToken: (token: string) => {
       initSocket(token);
+      localStorage.setItem(TOKEN_STORAGE, token);
     },
     logOut: () => {
       socket.value?.disconnect();
